@@ -4,21 +4,33 @@ import ReviewForm from './ReviewForm'
 const API_URL = 'http://localhost:3001'
 
 function ReviewList() {
-  // TODO Task 3: declare state for reviews array
+  const [reviews, setReviews] = useState([])
 
   useEffect(() => {
-    // TODO Task 3: fetch GET /api/reviews and store in state
+    const fetchReviews = async () => {
+      const response = await fetch(`${API_URL}/api/reviews`)
+      const data = await response.json()
+      setReviews(data)
+    }
+
+    fetchReviews()
   }, [])
 
   const handleNewReview = (review) => {
-    // TODO Task 3: add review to local state
+    // TODO Task 4: add review to local state
   }
 
   return (
     <div className="review-section">
       <ReviewForm onSubmit={handleNewReview} />
       <div className="review-list">
-        {/* TODO Task 3: map over reviews and render each one */}
+        {reviews.map((review) => (
+          <div key={review.id} className="review-card">
+            <strong>{review.productTitle}</strong>
+            <p>{review.reviewText}</p>
+            <small>Rating: {review.rating}/5</small>
+          </div>
+        ))}
       </div>
     </div>
   )
