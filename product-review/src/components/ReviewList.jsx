@@ -17,7 +17,7 @@ function ReviewList() {
   }, [])
 
   const handleNewReview = (review) => {
-    // TODO Task 4: add review to local state
+    setReviews([review, ...reviews])
   }
 
   return (
