@@ -3,21 +3,58 @@ import { useState } from 'react'
 const API_URL = 'http://localhost:3001'
 
 function ReviewForm({ onSubmit }) {
-  // TODO Task 4: declare state for productTitle, reviewText, and rating
+  const [productTitle, setProductTitle] = useState('')
+  const [reviewText, setReviewText] = useState('')
+  const [rating, setRating] = useState('3')
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    // TODO Task 4: POST to /api/reviews
-    // TODO Task 4: if response.ok, call onSubmit with the review data
-    // TODO Task 4: reset the form fields
+
+    const response = await fetch(`${API_URL}/api/reviews`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ productTitle, reviewText, rating }),
+    })
+
+    if (response.ok) {
+      onSubmit({ id: Date.now(), productTitle, reviewText, rating })
+      setProductTitle('')
+      setReviewText('')
+      setRating('3')
+    }
   }
 
   return (
     <form onSubmit={handleSubmit} className="review-form">
       <h3>Write a Review</h3>
-      {/* TODO Task 4: controlled input for productTitle */}
-      {/* TODO Task 4: controlled textarea for reviewText */}
-      {/* TODO Task 4: controlled select for rating (options 1–5) */}
+      <label htmlFor="productTitle">Product Title</label>
+      <input
+        id="productTitle"
+        type="text"
+        value={productTitle}
+        onChange={(e) => setProductTitle(e.target.value)}
+      />
+
+      <label htmlFor="reviewText">Review</label>
+      <textarea
+        id="reviewText"
+        value={reviewText}
+        onChange={(e) => setReviewText(e.target.value)}
+      />
+
+      <label htmlFor="rating">Rating</label>
+      <select
+        id="rating"
+        value={rating}
+        onChange={(e) => setRating(e.target.value)}
+      >
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+
       <button type="submit">Post Review</button>
     </form>
   )
