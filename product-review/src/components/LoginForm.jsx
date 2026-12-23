@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 const API_URL = 'http://localhost:3001'
 
-function LoginForm({ onLogin }) {
+function LoginForm({ onLogin, onSwitch }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -52,6 +52,10 @@ function LoginForm({ onLogin }) {
         <button type="submit">Login</button>
       </form>
       {error && <p className="error">{error}</p>}
+      <p className="switch-link">
+        Don't have an account?{' '}
+        <button type="button" onClick={onSwitch}>Register</button>
+      </p>
     </div>
   )
 }
