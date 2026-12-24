@@ -53,13 +53,22 @@ app.post('/api/auth/login', async (req, res) => {
   })
 })
 
-// Stub: creates no user but returns the expected shape
-// TODO Task 2: replace this with real bcrypt + Prisma logic
+// POST /api/auth/register — creates a new user, then returns a JWT
 app.post('/api/auth/register', async (req, res) => {
-  const { name, email } = req.body
+  const { name, email, password } = req.body
+
+  // Hash the password so the real one is never stored
+  const passwordHash = await bcrypt.hash(password, 10)
+
+  // Save the new user in the database
+  const user = await prisma.user.create({ data: { name, email, passwordHash } })
+
+  // Create a token containing the new user's id
+  const token = jwt.sign({ id: user.id }, JWT_SECRET)
+
   res.json({
-    token: 'stub-token',
-    user: { id: 1, name, email },
+    token,
+    user: { id: user.id, name: user.name, email: user.email },
   })
 })
 
