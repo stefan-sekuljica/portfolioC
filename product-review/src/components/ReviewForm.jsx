@@ -9,10 +9,14 @@ function ReviewForm({ onSubmit }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    const token = sessionStorage.getItem('authToken')
 
     const response = await fetch(`${API_URL}/api/reviews`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`,
+      },
       body: JSON.stringify({ productTitle, reviewText, rating }),
     })
 
