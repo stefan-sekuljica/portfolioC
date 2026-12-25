@@ -30,6 +30,7 @@ function RegisterForm({ onLogin, onSwitch }) {
     }
 
     const data = await response.json()
+    sessionStorage.setItem('authToken', data.token)
     onLogin(data.user)
   }
 

@@ -23,7 +23,7 @@ function LoginForm({ onLogin, onSwitch }) {
     }
 
     const data = await response.json()
-    console.log('Token:', data.token)
+    sessionStorage.setItem('authToken', data.token)
     onLogin(data.user)
   }
 
