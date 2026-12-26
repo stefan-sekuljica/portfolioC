@@ -97,6 +97,16 @@ app.post('/api/reviews', authenticate, async (req, res) => {
   res.json(review)
 })
 
+// Task 5: IDOR
+// 1. What is the vulnerability?
+//    The server checks whether the user is logged in but doesn't check whether
+//    they own the review, which is known as IDOR.
+// 2. Who could be affected, and how?
+//    Anyone who has posted a review could be affected, because a logged-in user could
+//    simply change the review ID in the URL and view another user's review.
+// 3. What one check would you add to fix it?
+//    if (req.user.id !== review.userId) return res.status(403).json({ error: 'Forbidden' })
+
 // GET /api/reviews/:id — returns a single review by ID
 app.get('/api/reviews/:id', authenticate, async (req, res) => {
   const review = await prisma.review.findUnique({
