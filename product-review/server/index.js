@@ -113,7 +113,11 @@ app.get('/api/reviews/:id', authenticate, async (req, res) => {
     where: { id: parseInt(req.params.id) },
   })
   if (!review) return res.status(404).json({ error: 'Not found' })
-  res.json(review) // ← No ownership check!
+
+  // Only the owner of the review can view it
+  if (req.user.id !== review.userId) return res.status(403).json({ error: 'Forbidden' })
+
+  res.json(review)
 })
 
 app.listen(3001, () => console.log('Server running on http://localhost:3001'))
