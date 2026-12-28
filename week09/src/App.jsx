@@ -15,7 +15,40 @@ export default function App() {
   return (
     <div className="app">
       <h1>React Native Reflection</h1>
-      {/* TODO Task 2: nav bar with five buttons goes here */}
+
+      {/* Task 2: nav bar with one button per question */}
+      <nav>
+        <button
+          className={activeQuestion === 1 ? 'active' : ''}
+          onClick={() => setActiveQuestion(1)}
+        >
+          Q1
+        </button>
+        <button
+          className={activeQuestion === 2 ? 'active' : ''}
+          onClick={() => setActiveQuestion(2)}
+        >
+          Q2
+        </button>
+        <button
+          className={activeQuestion === 3 ? 'active' : ''}
+          onClick={() => setActiveQuestion(3)}
+        >
+          Q3
+        </button>
+        <button
+          className={activeQuestion === 4 ? 'active' : ''}
+          onClick={() => setActiveQuestion(4)}
+        >
+          Q4
+        </button>
+        <button
+          className={activeQuestion === 5 ? 'active' : ''}
+          onClick={() => setActiveQuestion(5)}
+        >
+          Q5
+        </button>
+      </nav>
 
       {/* Task 1: show the component that matches the active question */}
       {activeQuestion === 1 && <Q1 />}
