@@ -33,7 +33,35 @@ export default function Q4() {
 
       <div className="answer">
         <h3>Your Answer</h3>
-        <p className="todo">TODO: Replace this text with your answer.</p>
+        <pre><code>{`import { FlatList, View, Text } from 'react-native'
+
+// title and body are called productTitle and reviewText in my Product Review App
+export default function ReviewList({ reviews }) {
+  return (
+    <FlatList
+      data={reviews}
+      keyExtractor={(item) => item.id.toString()}
+      renderItem={({ item }) => (
+        <View>
+          <Text>{item.title}</Text>
+          <Text>{item.body}</Text>
+          <Text>Rating: {item.rating}/5</Text>
+        </View>
+      )}
+    />
+  )
+}`}</code></pre>
+        <p>
+          <code>FlatList</code> is better than <code>.map()</code> for long lists because it
+          only renders items that are visible or close to the screen, rather than loading the
+          entire list at once. This improves performance and reduces memory usage.
+        </p>
+        <p>
+          <code>div</code> becomes <code>View</code> and <code>p</code> becomes{' '}
+          <code>Text</code> because React Native does not use HTML elements. <code>View</code>{' '}
+          is used to group components, while <code>Text</code> is used to display written
+          content.
+        </p>
       </div>
     </div>
   )
