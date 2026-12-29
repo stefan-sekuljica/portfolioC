@@ -28,7 +28,39 @@ export default function Q5() {
 
       <div className="answer">
         <h3>Your Answer</h3>
-        <p className="todo">TODO: Replace this text with your answer.</p>
+        <pre><code>{`import { View, Text, StyleSheet } from 'react-native'
+
+// title and body are called productTitle and reviewText in my Product Review App
+export default function ReviewCard({ title, body, rating }) {
+  return (
+    <View style={styles.card}>
+      <Text style={styles.title}>{title}</Text>
+      <Text>{body}</Text>
+      <Text style={styles.rating}>Rating: {rating}/5</Text>
+    </View>
+  )
+}
+
+const styles = StyleSheet.create({
+  card: {
+    padding: 15,
+    backgroundColor: 'white',
+    borderRadius: 8,
+  },
+  title: {
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  rating: {
+    color: 'green',
+    marginTop: 5,
+  },
+})`}</code></pre>
+        <p>
+          React Native does not use HTML or CSS classes like a website. Instead, styles are
+          defined using <code>StyleSheet.create</code> and applied to components using the{' '}
+          <code>style</code> prop.
+        </p>
       </div>
     </div>
   )
