@@ -16,6 +16,9 @@ export default function App() {
     <div className="app">
       <h1>React Native Reflection</h1>
 
+      {/* Extension A: show which question the user is on */}
+      <p>Question {activeQuestion} of 5</p>
+
       {/* Task 2: nav bar with one button per question */}
       <nav>
         <button
